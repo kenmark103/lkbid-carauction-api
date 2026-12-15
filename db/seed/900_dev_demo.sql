@@ -15,7 +15,7 @@ VALUES ('00000000-0000-0000-0000-000000000102', 'Demo Finance Ltd', 'bank', 'act
 ON CONFLICT (id) DO NOTHING;
 
 INSERT INTO lb.settings_versions (id, version_no, status, effective_from, lots_per_deposit, mpesa_limit, premium_rate, vat_rate, first_payment_pct, first_payment_hours, balance_days)
-VALUES ('00000000-0000-0000-0000-000000000103', 1, 'in_force', current_date, 3, 1000000.00, 5.00, 16.00, 25.00, 24, 7)
+VALUES ('00000000-0000-0000-0000-000000000103', 1, 'draft', current_date, 3, 1000000.00, 5.00, 16.00, 25.00, 24, 7)
 ON CONFLICT (id) DO NOTHING;
 
 INSERT INTO lb.deposit_tiers (id, settings_version_id, tier_no, valuation_max, deposit_amount, methods)
