@@ -6,3 +6,8 @@ public interface IBidRepository
 {
     Task<BidOutcome> PlaceAsync(PlaceBidCommand command, string? ip, Guid actor, CancellationToken cancellationToken);
 }
+
+public sealed class BidService(IBidRepository repository)
+{
+    public Task<BidOutcome> PlaceAsync(PlaceBidCommand command, string? ip, CancellationToken cancellationToken) => repository.PlaceAsync(command, ip, command.BidderId, cancellationToken);
+}

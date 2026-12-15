@@ -84,4 +84,4 @@ Run security/dependency/container scans, ASVS checks, k6 load test, backup/resto
 
 ## 4. Current execution point
 
-Phases 0–6 have been corrected and pushed. Phase 7 is now being reimplemented through Application payment orchestration, PublicApi deposit contracts/controller, and a Worker M-Pesa callback controller.
+Phases 0–7 have been corrected and pushed. Phase 8 is now being reimplemented through the Application bid service, PublicApi bid contracts/controller, and an authorized SignalR hub.
