@@ -4,6 +4,7 @@ using LeakeyBid.Application.Identity;
 using LeakeyBid.Application.Approvals;
 using LeakeyBid.Application.Auctions;
 using LeakeyBid.Application.Payments;
+using LeakeyBid.Application.Bidding;
 using LeakeyBid.Infrastructure.Security;
 using System.Security.Cryptography;
 
@@ -11,6 +12,7 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddHealthChecks();
 builder.Services.AddLeakeyBidHttpInfrastructure(builder.Configuration);
 builder.Services.AddEndpointsApiExplorer();
+builder.Services.AddSignalR();
 var app = builder.Build();
 app.UseMiddleware<ProblemDetailsMiddleware>();
 app.UseRateLimiter();
@@ -48,8 +50,16 @@ app.MapPost("/api/v1/deposits", async (CreateDepositCommand command, HttpRequest
     var key = request.GetRequiredIdempotencyKey();
     return Results.Ok(await repository.CreateDepositAsync(command with { IdempotencyKey = key }, ct));
 });
+app.MapPost("/api/v1/lots/{lotId:guid}/bids", async (Guid lotId, PlaceBidRequest request, HttpRequest http, IBidRepository repository, CancellationToken ct) =>
+{
+    var key = http.GetRequiredIdempotencyKey();
+    var command = new PlaceBidCommand(lotId, request.BidderId, request.Amount, key, request.ClientSentAt, http.Headers.UserAgent.ToString(), request.DeviceId, request.Fast);
+    return Results.Ok(await repository.PlaceAsync(command, http.HttpContext.Connection.RemoteIpAddress?.ToString(), request.BidderId, ct));
+});
+app.MapHub<BidHub>("/hubs/bids");
 app.Run();
 
 static T? Parse<T>(string? value) where T : struct => T.TryParse(value, out var result) ? result : null;
 internal sealed record OtpRequest(string MobileE164, string Purpose, Guid? BidderId);
 internal sealed record OtpVerifyRequest(string Code);
+internal sealed record PlaceBidRequest(Guid BidderId, decimal Amount, DateTimeOffset? ClientSentAt, Guid? DeviceId, bool Fast);

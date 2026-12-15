@@ -1,0 +1,6 @@
+@publicApi = http://localhost:5101
+POST {{publicApi}}/api/v1/lots/00000000-0000-0000-0000-000000000301/bids
+Idempotency-Key: phase-8-demo-bid
+Content-Type: application/json
+
+{"bidderId":"00000000-0000-0000-0000-000000000001","amount":900000.00,"fast":false}
