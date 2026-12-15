@@ -60,6 +60,7 @@ public static class DatabaseServiceCollectionExtensions
         services.AddScoped<IBidRepository, BidRepository>();
         services.AddScoped<BidService>();
         services.AddScoped<ISalesRepository, SalesRepository>();
+        services.AddScoped<SalesService>();
         services.AddScoped<IRefundRepository, RefundRepository>();
         services.AddSingleton<IPayoutProvider, FakePayoutProvider>();
         services.AddSingleton<INotificationSender, NoopNotificationSender>();
