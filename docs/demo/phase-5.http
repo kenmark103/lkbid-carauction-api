@@ -1,0 +1,5 @@
+@adminApi = http://localhost:5102
+
+GET {{adminApi}}/health
+
+# Listing/media/import routes are staff-authenticated and are added behind the AdminApi host.
