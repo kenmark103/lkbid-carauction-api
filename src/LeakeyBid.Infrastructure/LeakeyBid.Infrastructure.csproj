@@ -1,0 +1,4 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup><ProjectReference Include="..\LeakeyBid.Application\LeakeyBid.Application.csproj" /></ItemGroup>
+  <ItemGroup><PackageReference Include="Npgsql" Version="8.0.6" /></ItemGroup>
+</Project>
