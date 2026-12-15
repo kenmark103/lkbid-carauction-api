@@ -50,6 +50,8 @@ public static class DatabaseServiceCollectionExtensions
         services.AddScoped<PublicSettingsService>();
         services.AddSingleton<IMediaStorage, LocalMediaStorage>();
         services.AddSingleton<IImportChecker, CsvImportChecker>();
+        services.AddScoped<IListingRepository, ListingRepository>();
+        services.AddScoped<ListingService>();
         services.AddScoped<IViewingRepository, ViewingRepository>();
         services.AddScoped<IPaymentRepository, PaymentRepository>();
         services.AddSingleton<IMpesaClient, FakeMpesaClient>();

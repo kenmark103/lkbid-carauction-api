@@ -84,4 +84,4 @@ Run security/dependency/container scans, ASVS checks, k6 load test, backup/resto
 
 ## 4. Current execution point
 
-Phases 0–3 have been corrected and pushed. Phase 4 is now being reimplemented through Application approval/settings services and host-local AdminApi/PublicApi controllers.
+Phases 0–4 have been corrected and pushed. Phase 5 is now being reimplemented through Application listing services, AdminApi contracts/controllers, and repository-only consignor/listing SQL.
