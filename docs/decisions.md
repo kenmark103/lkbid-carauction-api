@@ -10,3 +10,4 @@
 - Damage facet remains unimplemented because the schema has no damage-level column; the public view does not invent one.
 - Phase 3 generates six-digit OTPs inside PublicApi and never accepts or returns the code; delivery integration is deferred to the notification phase.
 - Phase 5 uses local filesystem media storage as the first implementation, with storage keys only persisted by future listing repositories; no private files are exposed as public paths.
+- Phase 6 passes booking timestamps as `DateTimeOffset`; the database remains authoritative for Nairobi opening hours, capacity, cutoffs, and booking outcomes.

@@ -1,0 +1,6 @@
+@publicApi = http://localhost:5101
+
+POST {{publicApi}}/api/v1/viewings
+Content-Type: application/json
+
+{"bidderId":"00000000-0000-0000-0000-000000000001","yardId":"00000000-0000-0000-0000-000000000101","kind":"yard_visit","startsAt":"2030-01-02T08:00:00+03:00","listingIds":[],"channel":"web"}
