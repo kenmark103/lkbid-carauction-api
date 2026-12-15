@@ -84,4 +84,4 @@ Run security/dependency/container scans, ASVS checks, k6 load test, backup/resto
 
 ## 4. Current execution point
 
-Phases 0–10 have been corrected and pushed. Phase 11 is now being reimplemented through the Application audit service and Worker audit/anonymisation controllers.
+Phases 0–11 have been corrected and pushed individually. Phase 12 handover is now being finalized; runtime build/test execution is the remaining environment-dependent verification because this workspace lacks the .NET 10 SDK.

@@ -1,5 +1,6 @@
 using System.Text;
 using LeakeyBid.Infrastructure.Security;
+using Microsoft.Extensions.Configuration;
 using Xunit;
 
 public sealed class CryptoTests
