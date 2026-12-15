@@ -36,6 +36,7 @@ JOIN lb.makes m ON m.id = v.make_id
 JOIN lb.models mo ON mo.id = v.model_id
 JOIN lb.yards y ON y.id = l.yard_id
 LEFT JOIN lb.lots lot ON lot.listing_id = l.id AND lot.status IN ('scheduled', 'open', 'paused')
-LEFT JOIN lb.auctions a ON a.id = lot.auction_id AND a.status IN ('published', 'live', 'paused');
+LEFT JOIN lb.auctions a ON a.id = lot.auction_id AND a.status IN ('published', 'live', 'paused')
+WHERE l.status IN ('published', 'in_auction');
 
 GRANT SELECT ON lb.public_listing_cards TO leakeybid_app;

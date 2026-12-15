@@ -38,6 +38,7 @@ public static class DatabaseServiceCollectionExtensions
         services.AddSingleton(NpgsqlDataSource.Create(connectionString));
         services.AddSingleton<IClock, SystemClock>();
         services.AddScoped<IPublicCatalogueRepository, PublicCatalogueRepository>();
+        services.AddScoped<PublicCatalogueService>();
         services.AddScoped<IIdentityRepository, IdentityRepository>();
         services.AddSingleton<SensitiveDataProtector>();
         services.AddSingleton<Argon2idPasswordHasher>();
