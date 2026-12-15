@@ -55,6 +55,7 @@ public static class DatabaseServiceCollectionExtensions
         services.AddScoped<IViewingRepository, ViewingRepository>();
         services.AddScoped<ViewingService>();
         services.AddScoped<IPaymentRepository, PaymentRepository>();
+        services.AddScoped<PaymentService>();
         services.AddSingleton<IMpesaClient, FakeMpesaClient>();
         services.AddScoped<IBidRepository, BidRepository>();
         services.AddScoped<ISalesRepository, SalesRepository>();

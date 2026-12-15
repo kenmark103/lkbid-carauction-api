@@ -10,6 +10,12 @@ public interface IPaymentRepository
     Task<decimal> DepositAvailableAsync(Guid depositId, CancellationToken cancellationToken);
 }
 
+public sealed class PaymentService(IPaymentRepository repository)
+{
+    public Task<DepositCreated> CreateDepositAsync(CreateDepositCommand command, CancellationToken cancellationToken) => repository.CreateDepositAsync(command, cancellationToken);
+    public Task<Guid> ConfirmMpesaAsync(MpesaCallback callback, Guid actor, CancellationToken cancellationToken) => repository.ConfirmMpesaAsync(callback, actor, cancellationToken);
+}
+
 public interface IMpesaClient
 {
     Task<string> StartStkPushAsync(string msisdn, decimal amount, string reference, CancellationToken cancellationToken);
