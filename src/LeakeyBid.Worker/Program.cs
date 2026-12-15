@@ -1,5 +1,8 @@
-var builder = Host.CreateApplicationBuilder(args);
+using LeakeyBid.Infrastructure.Http;
+
+var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddHealthChecks();
+builder.Services.AddLeakeyBidHttpInfrastructure(builder.Configuration);
 builder.Services.AddHostedService<HealthWorker>();
 var app = builder.Build();
 app.MapHealthChecks("/health");

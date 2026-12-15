@@ -1,0 +1,10 @@
+@publicApi = http://localhost:5101
+@adminApi = http://localhost:5102
+@worker = http://localhost:5103
+
+GET {{publicApi}}/health
+GET {{adminApi}}/health
+GET {{worker}}/health
+
+# Money endpoints in later phases must include this header unchanged.
+# Idempotency-Key: phase-1-demo-key
