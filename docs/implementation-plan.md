@@ -84,4 +84,4 @@ Run security/dependency/container scans, ASVS checks, k6 load test, backup/resto
 
 ## 4. Current execution point
 
-Phases 0–2 have been corrected and pushed. Phase 3 is now being reimplemented through an Application identity service, host-local auth contracts/controllers, and infrastructure security/repository implementations.
+Phases 0–3 have been corrected and pushed. Phase 4 is now being reimplemented through Application approval/settings services and host-local AdminApi/PublicApi controllers.

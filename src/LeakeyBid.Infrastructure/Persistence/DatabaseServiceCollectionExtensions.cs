@@ -47,6 +47,7 @@ public static class DatabaseServiceCollectionExtensions
         services.AddSingleton<Argon2idPasswordHasher>();
         services.AddScoped<IApprovalRepository, ApprovalRepository>();
         services.AddScoped<IPublicSettingsRepository, PublicSettingsRepository>();
+        services.AddScoped<PublicSettingsService>();
         services.AddSingleton<IMediaStorage, LocalMediaStorage>();
         services.AddSingleton<IImportChecker, CsvImportChecker>();
         services.AddScoped<IViewingRepository, ViewingRepository>();
