@@ -84,4 +84,4 @@ Run security/dependency/container scans, ASVS checks, k6 load test, backup/resto
 
 ## 4. Current execution point
 
-Phases 0–8 have been corrected and pushed. Phase 9 is now being reimplemented through Application sales orchestration, host-local sales/gate contracts/controllers, and Worker close callbacks.
+Phases 0–9 have been corrected and pushed. Phase 10 is now being reimplemented through the Application refund service and Worker refund callback controllers.
