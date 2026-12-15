@@ -18,6 +18,8 @@ using LeakeyBid.Application.Sales;
 using LeakeyBid.Infrastructure.Sales;
 using LeakeyBid.Application.Refunds;
 using LeakeyBid.Infrastructure.Refunds;
+using LeakeyBid.Application.Operations;
+using LeakeyBid.Infrastructure.Operations;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Npgsql;
@@ -47,6 +49,8 @@ public static class DatabaseServiceCollectionExtensions
         services.AddScoped<ISalesRepository, SalesRepository>();
         services.AddScoped<IRefundRepository, RefundRepository>();
         services.AddSingleton<IPayoutProvider, FakePayoutProvider>();
+        services.AddSingleton<INotificationSender, NoopNotificationSender>();
+        services.AddScoped<IAuditRepository, AuditRepository>();
         services.AddScoped<ApprovalService>();
         services.AddScoped<Func<Guid, CancellationToken, Task<IDbSession>>>(provider =>
             async (actor, cancellationToken) => await NpgsqlDbSession.OpenAsync(provider.GetRequiredService<NpgsqlDataSource>(), actor, cancellationToken));
