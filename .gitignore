@@ -1,0 +1,11 @@
+bin/
+obj/
+.vs/
+.idea/
+*.user
+*.suo
+data/raw/*
+!data/raw/README.md
+data/out/*.csv
+media/
+.env
