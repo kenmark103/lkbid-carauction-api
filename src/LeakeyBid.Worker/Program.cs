@@ -1,6 +1,7 @@
 using LeakeyBid.Infrastructure.Http;
 using LeakeyBid.Application.Payments;
 using System.Security.Cryptography;
+using LeakeyBid.Application.Sales;
 
 var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddHealthChecks();
@@ -16,6 +17,7 @@ app.MapPost("/callbacks/mpesa", async (MpesaCallback callback, HttpRequest reque
     var paymentId = await repository.ConfirmMpesaAsync(callback, Guid.Empty, ct);
     return Results.Ok(new { paymentId });
 });
+app.MapPost("/internal/auctions/{auctionId:guid}/finish", async (Guid auctionId, ISalesRepository repository, CancellationToken ct) => Results.Ok(new { status = await repository.FinishAuctionAsync(auctionId, Guid.Empty, ct) }));
 await app.RunAsync();
 
 internal sealed class HealthWorker : BackgroundService

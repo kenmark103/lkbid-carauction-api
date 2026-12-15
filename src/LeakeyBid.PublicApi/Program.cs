@@ -5,6 +5,7 @@ using LeakeyBid.Application.Approvals;
 using LeakeyBid.Application.Auctions;
 using LeakeyBid.Application.Payments;
 using LeakeyBid.Application.Bidding;
+using LeakeyBid.Application.Sales;
 using LeakeyBid.Infrastructure.Security;
 using System.Security.Cryptography;
 
@@ -57,6 +58,7 @@ app.MapPost("/api/v1/lots/{lotId:guid}/bids", async (Guid lotId, PlaceBidRequest
     return Results.Ok(await repository.PlaceAsync(command, http.HttpContext.Connection.RemoteIpAddress?.ToString(), request.BidderId, ct));
 });
 app.MapHub<BidHub>("/hubs/bids");
+app.MapGet("/api/v1/sales/{saleId:guid}/outstanding", async (Guid saleId, ISalesRepository repository, CancellationToken ct) => Results.Ok(new { amount = await repository.OutstandingAsync(saleId, ct) }));
 app.Run();
 
 static T? Parse<T>(string? value) where T : struct => T.TryParse(value, out var result) ? result : null;

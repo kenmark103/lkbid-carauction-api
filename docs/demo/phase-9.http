@@ -1,0 +1,2 @@
+@publicApi = http://localhost:5101
+GET {{publicApi}}/api/v1/sales/00000000-0000-0000-0000-000000000401/outstanding
