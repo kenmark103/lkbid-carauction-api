@@ -84,4 +84,4 @@ Run security/dependency/container scans, ASVS checks, k6 load test, backup/resto
 
 ## 4. Current execution point
 
-Phase 0 structure and Phase 1 shared infrastructure have been corrected and pushed. Phase 2 is now being reimplemented through an Application catalogue service, host-local contracts/controllers, and repository-only SQL.
+Phases 0–2 have been corrected and pushed. Phase 3 is now being reimplemented through an Application identity service, host-local auth contracts/controllers, and infrastructure security/repository implementations.

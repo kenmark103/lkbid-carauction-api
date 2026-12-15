@@ -40,6 +40,9 @@ public static class DatabaseServiceCollectionExtensions
         services.AddScoped<IPublicCatalogueRepository, PublicCatalogueRepository>();
         services.AddScoped<PublicCatalogueService>();
         services.AddScoped<IIdentityRepository, IdentityRepository>();
+        services.AddScoped<BidderService>();
+        services.AddSingleton<SensitiveIdentityData>(provider => provider.GetRequiredService<SensitiveDataProtector>());
+        services.AddSingleton<IAccessTokenIssuer, JwtTokenIssuer>();
         services.AddSingleton<SensitiveDataProtector>();
         services.AddSingleton<Argon2idPasswordHasher>();
         services.AddScoped<IApprovalRepository, ApprovalRepository>();

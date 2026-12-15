@@ -3,7 +3,7 @@ using Konscious.Security.Cryptography;
 
 namespace LeakeyBid.Infrastructure.Security;
 
-public sealed class SensitiveDataProtector(IConfiguration configuration)
+public sealed class SensitiveDataProtector(IConfiguration configuration) : SensitiveIdentityData
 {
     private readonly byte[] _key = Convert.FromBase64String(configuration["Security:EncryptionKey"] ?? throw new InvalidOperationException("Security:EncryptionKey is required."));
     private readonly byte[] _pepper = Convert.FromBase64String(configuration["Security:HmacPepper"] ?? throw new InvalidOperationException("Security:HmacPepper is required."));
@@ -17,6 +17,8 @@ public sealed class SensitiveDataProtector(IConfiguration configuration)
         aes.Encrypt(nonce, plaintext, ciphertext, tag);
         return [1, .. nonce, .. tag, .. ciphertext];
     }
+
+    public byte[] Encrypt(string value) => Encrypt(System.Text.Encoding.UTF8.GetBytes(value));
 
     public string Hmac(string value)
     {

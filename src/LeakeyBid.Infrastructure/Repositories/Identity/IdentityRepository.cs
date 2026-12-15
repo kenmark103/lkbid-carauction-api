@@ -27,13 +27,14 @@ public sealed class IdentityRepository(NpgsqlDataSource dataSource) : IIdentityR
         return result;
     }
 
-    public async Task<string> VerifyOtpAsync(Guid challengeId, string code, CancellationToken cancellationToken)
+    public async Task<OtpVerificationResult> VerifyOtpAsync(Guid challengeId, string code, CancellationToken cancellationToken)
     {
         await using var connection = await dataSource.OpenConnectionAsync(cancellationToken);
         await using var transaction = await connection.BeginTransactionAsync(cancellationToken);
         await using (var actor = new NpgsqlCommand("select set_config('app.actor_id', '', true)", connection, transaction)) await actor.ExecuteNonQueryAsync(cancellationToken);
-        var result = await connection.ExecuteScalarAsync<string>(new CommandDefinition("select lb.verify_otp(@challengeId, @code)", new { challengeId, code }, transaction, cancellationToken: cancellationToken));
+        var status = await connection.ExecuteScalarAsync<string>(new CommandDefinition("select lb.verify_otp(@challengeId, @code)", new { challengeId, code }, transaction, cancellationToken: cancellationToken));
+        var bidderId = await connection.ExecuteScalarAsync<Guid?>(new CommandDefinition("select bidder_id from lb.otp_challenges where id = @challengeId", new { challengeId }, transaction, cancellationToken: cancellationToken));
         await transaction.CommitAsync(cancellationToken);
-        return result;
+        return new OtpVerificationResult(status, bidderId);
     }
 }
