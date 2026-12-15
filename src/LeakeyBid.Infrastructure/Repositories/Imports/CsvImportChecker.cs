@@ -1,6 +1,6 @@
 using LeakeyBid.Application.Listings;
 
-namespace LeakeyBid.Infrastructure.Listings;
+namespace LeakeyBid.Infrastructure.Repositories.Imports;
 
 public sealed class CsvImportChecker : IImportChecker
 {

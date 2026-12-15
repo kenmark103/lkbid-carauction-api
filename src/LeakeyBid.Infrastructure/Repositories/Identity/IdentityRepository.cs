@@ -2,7 +2,7 @@ using Dapper;
 using LeakeyBid.Application.Identity;
 using Npgsql;
 
-namespace LeakeyBid.Infrastructure.Identity;
+namespace LeakeyBid.Infrastructure.Repositories.Identity;
 
 public sealed class IdentityRepository(NpgsqlDataSource dataSource) : IIdentityRepository
 {

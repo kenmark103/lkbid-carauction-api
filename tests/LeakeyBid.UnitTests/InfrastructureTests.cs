@@ -1,4 +1,4 @@
-using LeakeyBid.Application.Infrastructure;
+using LeakeyBid.Application.Abstractions;
 using Xunit;
 
 public sealed class InfrastructureTests

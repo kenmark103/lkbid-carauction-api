@@ -1,4 +1,5 @@
 using Microsoft.AspNetCore.Mvc;
+using LeakeyBid.AdminApi.Contracts;
 
 namespace LeakeyBid.AdminApi.Controllers;
 
@@ -7,5 +8,5 @@ namespace LeakeyBid.AdminApi.Controllers;
 public sealed class HealthController : ControllerBase
 {
     [HttpGet]
-    public IActionResult Get() => Ok(new { status = "healthy" });
+    public ActionResult<HealthResponse> Get() => Ok(new HealthResponse("healthy"));
 }

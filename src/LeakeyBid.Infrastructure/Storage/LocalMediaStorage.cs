@@ -1,7 +1,7 @@
 using System.Security.Cryptography;
 using LeakeyBid.Application.Listings;
 
-namespace LeakeyBid.Infrastructure.Listings;
+namespace LeakeyBid.Infrastructure.Storage;
 
 public sealed class LocalMediaStorage(IConfiguration configuration) : IMediaStorage
 {

@@ -2,7 +2,7 @@ using Dapper;
 using LeakeyBid.Application.Approvals;
 using Npgsql;
 
-namespace LeakeyBid.Infrastructure.Approvals;
+namespace LeakeyBid.Infrastructure.Repositories.Approvals;
 
 public sealed class PublicSettingsRepository(NpgsqlDataSource dataSource) : IPublicSettingsRepository
 {

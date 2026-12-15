@@ -2,7 +2,7 @@ using Dapper;
 using LeakeyBid.Application.Refunds;
 using Npgsql;
 
-namespace LeakeyBid.Infrastructure.Refunds;
+namespace LeakeyBid.Infrastructure.Repositories.Refunds;
 
 public sealed class RefundRepository(NpgsqlDataSource dataSource) : IRefundRepository
 {

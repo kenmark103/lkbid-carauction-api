@@ -2,7 +2,7 @@ using Dapper;
 using LeakeyBid.Application.Catalogue;
 using Npgsql;
 
-namespace LeakeyBid.Infrastructure.Catalogue;
+namespace LeakeyBid.Infrastructure.Repositories.Catalogue;
 
 public sealed class PublicCatalogueRepository(NpgsqlDataSource dataSource) : IPublicCatalogueRepository
 {

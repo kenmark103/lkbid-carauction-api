@@ -2,7 +2,7 @@ using Dapper;
 using LeakeyBid.Application.Payments;
 using Npgsql;
 
-namespace LeakeyBid.Infrastructure.Payments;
+namespace LeakeyBid.Infrastructure.Repositories.Payments;
 
 public sealed class PaymentRepository(NpgsqlDataSource dataSource) : IPaymentRepository
 {

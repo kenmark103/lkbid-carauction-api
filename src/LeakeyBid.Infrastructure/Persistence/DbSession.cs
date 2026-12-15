@@ -1,8 +1,8 @@
 using System.Data.Common;
-using LeakeyBid.Application.Infrastructure;
+using LeakeyBid.Application.Abstractions;
 using Npgsql;
 
-namespace LeakeyBid.Infrastructure.Database;
+namespace LeakeyBid.Infrastructure.Persistence;
 
 public sealed class NpgsqlDbSession : IDbSession
 {

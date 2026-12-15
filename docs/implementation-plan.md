@@ -84,4 +84,4 @@ Run security/dependency/container scans, ASVS checks, k6 load test, backup/resto
 
 ## 4. Current execution point
 
-The repository is being reset to this contract now. The next commit is the Phase 0 structural correction; no feature phase is considered complete until it has passed the protocol above.
+Phase 0 structure has been corrected and pushed. The next commit is the Phase 1 shared-infrastructure redo; feature routes remain disabled until their respective phase is reimplemented through controllers and services.

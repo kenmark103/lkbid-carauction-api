@@ -1,6 +1,6 @@
 using System.Data.Common;
 
-namespace LeakeyBid.Application.Infrastructure;
+namespace LeakeyBid.Application.Abstractions;
 
 public interface IDbSession : IAsyncDisposable
 {

@@ -2,6 +2,8 @@
 
 Phase 0 does not call business functions, so no function `RAISE` messages are mapped yet. Each phase must add mappings before its first function call.
 
+Phase 1 does not call business functions; it establishes the shared PostgreSQL error-to-problem middleware and actor-scoped session abstraction used by later repositories.
+
 ## Phase 3
 
 - `lb.issue_otp`: no explicit `RAISE`; database constraints remain surfaced through PostgreSQL error mapping.

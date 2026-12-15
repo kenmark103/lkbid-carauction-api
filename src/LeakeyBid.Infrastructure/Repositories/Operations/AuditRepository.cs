@@ -2,7 +2,7 @@ using Dapper;
 using LeakeyBid.Application.Operations;
 using Npgsql;
 
-namespace LeakeyBid.Infrastructure.Operations;
+namespace LeakeyBid.Infrastructure.Repositories.Operations;
 
 public sealed class AuditRepository(NpgsqlDataSource dataSource) : IAuditRepository
 {

@@ -1,4 +1,4 @@
-namespace LeakeyBid.Application.Infrastructure;
+namespace LeakeyBid.Application.Abstractions;
 
 public static class ApiRequestExtensions
 {

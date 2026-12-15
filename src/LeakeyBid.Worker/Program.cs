@@ -1,6 +1,9 @@
+using LeakeyBid.Infrastructure.Persistence;
+
 var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddControllers();
 builder.Services.AddHealthChecks();
+builder.Services.AddLeakeyBidInfrastructure(builder.Configuration);
 builder.Services.AddHostedService<HealthWorker>();
 var app = builder.Build();
 app.MapControllers();

@@ -1,4 +1,4 @@
-namespace LeakeyBid.Application.Infrastructure;
+namespace LeakeyBid.Application.Abstractions;
 
 public readonly record struct Result<T>(T? Value, string? ErrorCode, bool IsSuccess)
 {

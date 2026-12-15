@@ -2,7 +2,7 @@ using Dapper;
 using LeakeyBid.Application.Sales;
 using Npgsql;
 
-namespace LeakeyBid.Infrastructure.Sales;
+namespace LeakeyBid.Infrastructure.Repositories.Sales;
 
 public sealed class SalesRepository(NpgsqlDataSource dataSource) : ISalesRepository
 {
