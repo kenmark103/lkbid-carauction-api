@@ -1,6 +1,7 @@
 using LeakeyBid.Infrastructure.Http;
 using LeakeyBid.Application.Catalogue;
 using LeakeyBid.Application.Identity;
+using LeakeyBid.Application.Approvals;
 using LeakeyBid.Infrastructure.Security;
 using System.Security.Cryptography;
 
@@ -36,6 +37,9 @@ app.MapPost("/api/v1/auth/otp", async (OtpRequest request, IIdentityRepository r
     return Results.Ok(new { challengeId });
 });
 app.MapPost("/api/v1/auth/otp/{id:guid}/verify", async (Guid id, OtpVerifyRequest request, IIdentityRepository repository, CancellationToken ct) => Results.Ok(new { status = await repository.VerifyOtpAsync(id, request.Code, ct) }));
+app.MapGet("/api/v1/settings", async (IPublicSettingsRepository repository, CancellationToken ct) => Results.Ok(await repository.CurrentSettingsAsync(ct)));
+app.MapGet("/api/v1/terms/current", async (IPublicSettingsRepository repository, CancellationToken ct) => Results.Ok(await repository.CurrentTermsAsync(ct)));
+app.MapGet("/api/v1/faqs", async (IPublicSettingsRepository repository, CancellationToken ct) => Results.Ok(await repository.PublishedFaqsAsync(ct)));
 app.Run();
 
 static T? Parse<T>(string? value) where T : struct => T.TryParse(value, out var result) ? result : null;

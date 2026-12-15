@@ -4,6 +4,8 @@ using LeakeyBid.Infrastructure.Catalogue;
 using LeakeyBid.Application.Identity;
 using LeakeyBid.Infrastructure.Identity;
 using LeakeyBid.Infrastructure.Security;
+using LeakeyBid.Application.Approvals;
+using LeakeyBid.Infrastructure.Approvals;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Npgsql;
@@ -22,6 +24,9 @@ public static class DatabaseServiceCollectionExtensions
         services.AddScoped<IIdentityRepository, IdentityRepository>();
         services.AddSingleton<SensitiveDataProtector>();
         services.AddSingleton<Argon2idPasswordHasher>();
+        services.AddScoped<IApprovalRepository, ApprovalRepository>();
+        services.AddScoped<IPublicSettingsRepository, PublicSettingsRepository>();
+        services.AddScoped<ApprovalService>();
         services.AddScoped<Func<Guid, CancellationToken, Task<IDbSession>>>(provider =>
             async (actor, cancellationToken) => await NpgsqlDbSession.OpenAsync(provider.GetRequiredService<NpgsqlDataSource>(), actor, cancellationToken));
         return services;
