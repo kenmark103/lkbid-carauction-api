@@ -1,5 +1,8 @@
 using LeakeyBid.Infrastructure.Http;
 using LeakeyBid.Application.Catalogue;
+using LeakeyBid.Application.Identity;
+using LeakeyBid.Infrastructure.Security;
+using System.Security.Cryptography;
 
 var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddHealthChecks();
@@ -20,6 +23,21 @@ app.MapGet("/api/v1/search/listings", async (HttpRequest request, IPublicCatalog
         Parse<decimal>(request.Query["priceFrom"].ToString()), Parse<decimal>(request.Query["priceTo"].ToString()), request.Query["yardCode"].ToString(), request.Query["runs"].ToString(), request.Query["transmission"].ToString(), request.Query["sort"].ToString(), Parse<int>(request.Query["limit"].ToString()) ?? 24);
     return Results.Ok(await repository.SearchAsync(query, ct));
 });
+app.MapPost("/api/v1/auth/register", async (RegisterBidderCommand command, IIdentityRepository repository, SensitiveDataProtector protector, CancellationToken ct) =>
+{
+    var normalizedId = command.IdNumber.Trim();
+    var profile = await repository.RegisterBidderAsync(command, protector.Encrypt(System.Text.Encoding.UTF8.GetBytes(normalizedId)), protector.Hmac(normalizedId), normalizedId.Length >= 4 ? normalizedId[^4..] : normalizedId, ct);
+    return Results.Created($"/api/v1/bidders/{profile.Id}", profile);
+});
+app.MapPost("/api/v1/auth/otp", async (OtpRequest request, IIdentityRepository repository, CancellationToken ct) =>
+{
+    var code = RandomNumberGenerator.GetInt32(100000, 1000000).ToString(System.Globalization.CultureInfo.InvariantCulture);
+    var challengeId = await repository.IssueOtpAsync(request.MobileE164, request.Purpose, request.BidderId, code, ct);
+    return Results.Ok(new { challengeId });
+});
+app.MapPost("/api/v1/auth/otp/{id:guid}/verify", async (Guid id, OtpVerifyRequest request, IIdentityRepository repository, CancellationToken ct) => Results.Ok(new { status = await repository.VerifyOtpAsync(id, request.Code, ct) }));
 app.Run();
 
 static T? Parse<T>(string? value) where T : struct => T.TryParse(value, out var result) ? result : null;
+internal sealed record OtpRequest(string MobileE164, string Purpose, Guid? BidderId);
+internal sealed record OtpVerifyRequest(string Code);

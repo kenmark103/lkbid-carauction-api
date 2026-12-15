@@ -8,3 +8,4 @@
 - Phase 1 uses a fixed-window 120 requests/minute baseline rate limit per remote address until endpoint-specific limits are introduced.
 - Phase 2 uses the blueprint default `data/raw/jdm_supplement.csv` as the future catalogue supplement; the supplied workspace contains no raw catalogue files, so the generator remains deterministic and accepts that directory when provided.
 - Damage facet remains unimplemented because the schema has no damage-level column; the public view does not invent one.
+- Phase 3 generates six-digit OTPs inside PublicApi and never accepts or returns the code; delivery integration is deferred to the notification phase.
