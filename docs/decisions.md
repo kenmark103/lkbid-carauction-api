@@ -11,3 +11,4 @@
 - Phase 3 generates six-digit OTPs inside PublicApi and never accepts or returns the code; delivery integration is deferred to the notification phase.
 - Phase 5 uses local filesystem media storage as the first implementation, with storage keys only persisted by future listing repositories; no private files are exposed as public paths.
 - Phase 6 passes booking timestamps as `DateTimeOffset`; the database remains authoritative for Nairobi opening hours, capacity, cutoffs, and booking outcomes.
+- Phase 12 retains the blueprint defaults: 15-minute access tokens with rotating refresh tokens, environment-configured Daraja, CSV bank imports, local media/WORM adapters first, and a 50-VU load-test baseline until a senior-approved peak target is supplied.

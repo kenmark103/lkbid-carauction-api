@@ -1,0 +1,3 @@
+@worker = http://localhost:5103
+GET {{worker}}/health
+GET {{worker}}/internal/audit/verify

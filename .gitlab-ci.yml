@@ -1,5 +1,6 @@
 stages:
   - test
+  - security
 
 image: mcr.microsoft.com/dotnet/sdk:10.0
 
@@ -13,3 +14,14 @@ test:
     - dotnet restore LeakeyBid.sln
     - dotnet build LeakeyBid.sln --no-restore --configuration Release
     - dotnet test LeakeyBid.sln --no-build --configuration Release
+
+dependency-audit:
+  stage: security
+  script:
+    - dotnet list LeakeyBid.sln package --vulnerable --include-transitive
+
+secret-scan:
+  stage: security
+  image: zricethezav/gitleaks:latest
+  script:
+    - gitleaks detect --source . --redact
