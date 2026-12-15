@@ -84,4 +84,4 @@ Run security/dependency/container scans, ASVS checks, k6 load test, backup/resto
 
 ## 4. Current execution point
 
-Phases 0–4 have been corrected and pushed. Phase 5 is now being reimplemented through Application listing services, AdminApi contracts/controllers, and repository-only consignor/listing SQL.
+Phases 0–5 have been corrected and pushed. Phase 6 is now being reimplemented through an Application viewing service, PublicApi contracts/controller, and the repository-owned `book_viewing` call.

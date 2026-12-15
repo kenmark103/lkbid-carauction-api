@@ -6,3 +6,8 @@ public interface IViewingRepository
 {
     Task<ViewingBookingResult> BookAsync(ViewingBookingCommand command, CancellationToken cancellationToken);
 }
+
+public sealed class ViewingService(IViewingRepository repository)
+{
+    public Task<ViewingBookingResult> BookAsync(ViewingBookingCommand command, CancellationToken cancellationToken) => repository.BookAsync(command, cancellationToken);
+}
