@@ -66,6 +66,7 @@ public static class DatabaseServiceCollectionExtensions
         services.AddSingleton<IPayoutProvider, FakePayoutProvider>();
         services.AddSingleton<INotificationSender, NoopNotificationSender>();
         services.AddScoped<IAuditRepository, AuditRepository>();
+        services.AddScoped<AuditService>();
         services.AddScoped<ApprovalService>();
         services.AddScoped<Func<Guid, CancellationToken, Task<IDbSession>>>(provider =>
             async (actor, cancellationToken) => await NpgsqlDbSession.OpenAsync(provider.GetRequiredService<NpgsqlDataSource>(), actor, cancellationToken));
