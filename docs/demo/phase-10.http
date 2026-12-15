@@ -1,0 +1,5 @@
+@worker = http://localhost:5103
+POST {{worker}}/internal/refunds
+Content-Type: application/json
+
+{"depositId":"00000000-0000-0000-0000-000000000501","idempotencyKey":"phase-10-refund"}

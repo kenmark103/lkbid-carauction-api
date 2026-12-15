@@ -2,6 +2,7 @@ using LeakeyBid.Infrastructure.Http;
 using LeakeyBid.Application.Payments;
 using System.Security.Cryptography;
 using LeakeyBid.Application.Sales;
+using LeakeyBid.Application.Refunds;
 
 var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddHealthChecks();
@@ -18,7 +19,13 @@ app.MapPost("/callbacks/mpesa", async (MpesaCallback callback, HttpRequest reque
     return Results.Ok(new { paymentId });
 });
 app.MapPost("/internal/auctions/{auctionId:guid}/finish", async (Guid auctionId, ISalesRepository repository, CancellationToken ct) => Results.Ok(new { status = await repository.FinishAuctionAsync(auctionId, Guid.Empty, ct) }));
+app.MapPost("/internal/refunds", async (RefundRequest request, IRefundRepository repository, CancellationToken ct) => Results.Ok(new { id = await repository.CreateAsync(request.DepositId, request.IdempotencyKey, Guid.Empty, ct) }));
+app.MapPost("/internal/refunds/{refundId:guid}/start", async (Guid refundId, IRefundRepository repository, CancellationToken ct) => Results.Ok(new { attemptId = await repository.StartPayoutAsync(refundId, Guid.Empty, ct) }));
+app.MapPost("/internal/refund-attempts/{attemptId:guid}/result", async (Guid attemptId, PayoutResultRequest request, IRefundRepository repository, CancellationToken ct) => { await repository.RecordResultAsync(new PayoutResultCommand(attemptId, request.Result, request.Code, request.Confirmed), Guid.Empty, ct); return Results.Ok(); });
 await app.RunAsync();
+
+internal sealed record RefundRequest(Guid DepositId, string IdempotencyKey);
+internal sealed record PayoutResultRequest(string Result, string? Code, bool Confirmed);
 
 internal sealed class HealthWorker : BackgroundService
 {
