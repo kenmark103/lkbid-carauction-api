@@ -10,6 +10,8 @@ using LeakeyBid.Application.Listings;
 using LeakeyBid.Infrastructure.Listings;
 using LeakeyBid.Application.Auctions;
 using LeakeyBid.Infrastructure.Auctions;
+using LeakeyBid.Application.Payments;
+using LeakeyBid.Infrastructure.Payments;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Npgsql;
@@ -33,6 +35,8 @@ public static class DatabaseServiceCollectionExtensions
         services.AddSingleton<IMediaStorage, LocalMediaStorage>();
         services.AddSingleton<IImportChecker, CsvImportChecker>();
         services.AddScoped<IViewingRepository, ViewingRepository>();
+        services.AddScoped<IPaymentRepository, PaymentRepository>();
+        services.AddSingleton<IMpesaClient, FakeMpesaClient>();
         services.AddScoped<ApprovalService>();
         services.AddScoped<Func<Guid, CancellationToken, Task<IDbSession>>>(provider =>
             async (actor, cancellationToken) => await NpgsqlDbSession.OpenAsync(provider.GetRequiredService<NpgsqlDataSource>(), actor, cancellationToken));

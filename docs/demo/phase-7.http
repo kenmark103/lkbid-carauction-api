@@ -1,0 +1,6 @@
+@publicApi = http://localhost:5101
+POST {{publicApi}}/api/v1/deposits
+Idempotency-Key: phase-7-demo-deposit
+Content-Type: application/json
+
+{"bidderId":"00000000-0000-0000-0000-000000000001","auctionId":"00000000-0000-0000-0000-000000000201","amount":50000.00,"lotsCovered":3,"method":"mpesa"}
